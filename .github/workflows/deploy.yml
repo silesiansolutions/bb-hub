@@ -54,7 +54,7 @@ jobs:
       - name: Ansible
         run: |
           pip install ansible-core==2.21.5
-          ansible-galaxy collection install community.docker:5.4.0
+          ansible-galaxy collection install --no-deps -r deploy/ansible/requirements.yml
       - name: SSH access
         env:
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
