@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-24.04
     services:
       mongo:
-        image: mongo:8.0.34
+        image: mongo:8.0.40
         ports: ["27017:27017"]
       redis:
         image: redis:8.10.2-alpine
