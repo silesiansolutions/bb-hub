@@ -79,6 +79,8 @@ Actions, `deploy`, Run workflow, on `master`, with `api_tag` set to `sha-<full c
 - The workflow refuses to run from any branch but `master`, with a tag that is not a full commit sha, or without the SSH and Cloudflare secrets; the playbook then checks every setting it writes before touching the server.
 - Rollback of the API: run `apply` from `master` with an earlier `api_tag`; the site and the Worker stay as on `master`. Rollback of everything: revert the change on `master`, then run `apply` with the matching `api_tag`. The Worker alone: `wrangler rollback` from `apps/edge` with `CLOUDFLARE_API_TOKEN` set locally.
 
+The workflows install `deploy/ansible/requirements.yml` with `--no-deps`, so the file lists every Ansible collection, dependencies included. When you bump one, read `dependencies` in its `galaxy.yml` and pin each of them.
+
 ## After go-live
 
 - `/api/health` lists the last success per source; parking and air should move every 5 minutes, discovery and export once a day.
